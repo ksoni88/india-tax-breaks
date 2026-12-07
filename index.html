@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Indian Tax Break</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a reference people trust with their money, plain and exact
+   IDEA the red cloth bahi-khata ledger: a cover band, then ruled pages with a red margin rule
+   PICTURE the ledger itself: every break as a ruled entry with its amount in the margin, plus a regime scale
+   COLOUR khata red cover, white pages, marigold for the new regime, ink black
+   TYPE Mukta 800 + Mukta (an Indian type foundry face)
+   LAYOUT cover band with title and topic map; dates strip; finder over the ledger; regime check; what changed */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140b0a);--ink:light-dark(#1d1412,#f6ece8);--mut:light-dark(#6a5853,#bba7a0);--rule:light-dark(#ecdcd7,#3a2623);--red:light-dark(#a3141f,#ef6b73);--cover:light-dark(#8e0f1a,#3e080c);--gold:#f2a516;--tint:light-dark(#fdf1ef,#1e1110);--card:light-dark(#ffffff,#1a0f0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+a{color:var(--red)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--cover);color:#fff4ef;position:relative}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 26px)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:clamp(24px,4vw,44px)}
+.nav b{font-weight:800;margin-right:auto;font-size:18px}
+.nav a{color:#fff4ef;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+.lede{font-size:18px;max-width:34em;margin:16px 0 0;color:#ffe2da}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:24px}
+.stats div{font-size:15px;color:#ffd9cf}.stats b{display:block;font-size:30px;line-height:1.1;color:#fff}
+.map h3{font-size:16px;font-weight:600;margin-bottom:10px;color:#ffd9cf}
+.maprow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;width:100%;background:none;border:0;padding:5px 0;text-align:left;cursor:pointer;color:#fff4ef;min-height:36px}
+.maprow:hover .bar i{background:#fff}
+.bar{height:14px;background:rgba(255,255,255,.12)}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .6s}
+.maprow span:last-child{text-align:right;font-weight:600}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="cover band" id="top">
+ <div class="wrap">
+  <nav class="nav"><b>₹ Every Indian Tax Break</b><a href="#dates">Deadlines</a><a href="#find">Find my breaks</a><a href="#regime">Old vs new regime</a><a href="#changes">What changed</a></nav>
+  <div class="hero">
+   <div>
+    <h1>Every Indian tax break, in one ledger</h1>
+    <p class="lede">Deductions, exemptions and reliefs for tax year 2026-27, the first year under the Income-tax Act, 2025. Each entry shows the limit, which regime allows it, and its old and new section numbers.</p>
+    <div class="stats"><div><b id="stN">0</b>entries</div><div><b>2026-27</b>tax year</div><div><b>Dec 2026</b>edition</div></div>
+   </div>
+   <div class="map"><h3>The tax break map: tap a topic to open it</h3><div id="map"></div></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:0;border-top:2px solid var(--ink)}
+.date{padding:14px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.date time{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.date .in{color:var(--red);font-weight:600;font-size:15px}
+.date p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.date strong{display:block;font-size:16px;color:var(--ink);margin-top:6px}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.sechead p{margin:0;color:var(--mut);max-width:40em}
+</style>
+<section class="band" id="dates">
+ <div class="wrap">
+  <div class="sechead"><h2>Key dates</h2><p>Counted from today. Advance tax applies once your yearly tax after TDS is ₹10,000 or more.</p></div>
+  <div class="dates" id="dl"></div>
+ </div>
+</section>
+
+<style>
+.finder{background:var(--tint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.chip{border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.tools label{display:block;font-size:14px;color:var(--mut)}
+.tools input,.tools select{width:100%;min-height:44px;border:1.5px solid var(--rule);background:var(--card);border-radius:6px;padding:8px 10px}
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 0}
+.bar2 b{font-size:18px}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:var(--card);border-radius:6px;cursor:pointer;font-weight:600}
+.btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1412}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools .q{grid-column:1/-1}}
+</style>
+<section class="band finder" id="find">
+ <div class="wrap">
+  <div class="sechead"><h2>Find my breaks</h2><p>Pick what applies to you. General entries that help everyone stay in the list.</p></div>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+   <div class="q"><label for="q">Search</label><input id="q" type="search" placeholder="HRA, 80C, gratuity, NPS…" autocomplete="off"></div>
+   <div><label for="topic">Topic</label><select id="topic"></select></div>
+   <div><label for="reg">Regime</label><select id="reg"><option value="all">Both regimes</option><option value="new">Works in new regime</option><option value="old">Old regime only</option></select></div>
+   <div><label for="sort">Sort</label><select id="sort"><option value="f">Featured first</option><option value="az">Name A–Z</option><option value="big">Largest listed amount</option></select></div>
+  </div>
+  <div class="bar2"><b id="count"></b><div class="btns"><button class="btn" id="savedBtn" aria-pressed="false">Saved (0)</button><button class="btn" id="copyBtn">Copy list</button><button class="btn" id="resetBtn">Clear filters</button></div></div>
+ </div>
+</section>
+
+<style>
+.ledger{border-top:2px solid var(--ink);position:relative}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 11em;gap:0 20px;padding:16px 0;border-bottom:1px solid var(--rule);position:relative}
+.amt{padding-right:14px;border-right:3px double var(--red);font-weight:800;font-size:18px;line-height:1.2;color:var(--red)}
+.row h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.row p{margin:4px 0 0;max-width:66ch}
+.meta{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tag{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:600;font-size:13px;border:1.5px solid var(--gold)}
+.tag.n{background:var(--gold);color:#1d1412}
+.tag.o{border-color:var(--red);color:var(--red)}
+.tag.s{border-color:var(--mut);color:var(--mut)}
+.sec{font-variant-numeric:tabular-nums}
+.star{position:absolute;right:0;top:12px;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:22px;color:var(--mut);line-height:1}
+.star[aria-pressed=true]{color:var(--gold)}
+.row .meta{padding-right:40px}
+.empty{padding:32px 0;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin:0 0 12px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.amt{border-right:0;border-left:3px double var(--red);padding:0 0 0 10px;font-size:20px}.row .meta{flex-direction:row;flex-wrap:wrap;padding-right:0}.star{top:10px}.row h3{padding-right:44px}}
+</style>
+<section class="band" id="ledger" style="padding-top:20px">
+ <div class="wrap">
+  <div class="legend"><span><span class="tag n">New + old</span> works in both regimes</span><span><span class="tag o">Old only</span> lost if you stay in the default new regime</span><span><span class="tag n">New only</span> new regime feature</span><span class="sec">80C → s.123: old section → Income-tax Act 2025</span></div>
+  <div class="ledger" id="list"></div>
+ </div>
+</section>
+
+<style>
+.regime{background:var(--tint)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.inputs label{font-size:14px;color:var(--mut);display:block}
+.inputs input,.inputs select{width:100%;min-height:44px;border:1.5px solid var(--rule);background:var(--card);border-radius:6px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.inputs .full{grid-column:1/-1}
+.inputs h3{grid-column:1/-1;font-size:17px;margin-top:8px;padding-top:10px;border-top:1px solid var(--rule)}
+.result{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:clamp(16px,3vw,28px);position:sticky;top:12px}
+.verdict{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.scale{margin:20px 0 6px;display:grid;gap:14px}
+.sc{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center}
+.sc .track{height:34px;background:var(--tint);border-radius:4px;overflow:hidden}
+.sc .fill{height:100%;transition:width .5s}
+.sc b{font-size:20px}
+.breakdown{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.breakdown th,.breakdown td{padding:7px 4px;border-bottom:1px solid var(--rule);text-align:right}
+.breakdown th:first-child,.breakdown td:first-child{text-align:left;color:var(--mut);font-weight:400}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+</style>
+<section class="band regime" id="regime">
+ <div class="wrap">
+  <div class="sechead"><h2>Old vs new regime check</h2><p>Annual figures in rupees. Example inputs are filled in: a Bengaluru salary of ₹18 lakh paying rent.</p></div>
+  <div class="calc">
+   <form class="inputs" id="cf" autocomplete="off">
+    <div><label for="c_sal">Gross salary or pension</label><input id="c_sal" inputmode="numeric" value="1800000"></div>
+    <div><label for="c_oth">Other income (interest, rent)</label><input id="c_oth" inputmode="numeric" value="0"></div>
+    <div><label for="c_age">Your age</label><select id="c_age"><option value="0">Under 60</option><option value="1">60 to 79</option><option value="2">80 or older</option></select></div>
+    <div><label for="c_enps">Employer NPS (both regimes)</label><input id="c_enps" inputmode="numeric" value="0"></div>
+    <h3>Old regime claims</h3>
+    <div><label for="c_hra">HRA exemption</label><input id="c_hra" inputmode="numeric" value="120000"></div>
+    <div><label for="c_80c">80C investments (max 1.5 lakh)</label><input id="c_80c" inputmode="numeric" value="150000"></div>
+    <div><label for="c_80d">80D health insurance</label><input id="c_80d" inputmode="numeric" value="25000"></div>
+    <div><label for="c_hl">Home loan interest (max 2 lakh)</label><input id="c_hl" inputmode="numeric" value="0"></div>
+    <div><label for="c_nps">Own NPS 80CCD(1B) (max 50,000)</label><input id="c_nps" inputmode="numeric" value="50000"></div>
+    <div><label for="c_x">Other: 80E, 80G, 80TTA, prof. tax…</label><input id="c_x" inputmode="numeric" value="0"></div>
+   </form>
+   <div class="result" aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <div class="scale" id="scale"></div>
+    <p class="note" id="be"></p>
+    <table class="breakdown"><thead><tr><th></th><th>New</th><th>Old</th></tr></thead><tbody id="bd"></tbody></table>
+    <p class="note">Includes 4% cess, the ₹12 lakh and ₹5 lakh rebates and new-regime marginal relief. Surcharge above ₹50 lakh is applied without marginal relief, and capital gains taxed at special rates are left out. A guide, not advice.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:18px}
+.cols h3{font-size:20px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:1.1em}
+.cols li{margin:6px 0}
+.map2{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.map2 td{padding:4px 2px;border-bottom:1px solid var(--rule)}
+.map2 td:last-child{text-align:right;font-weight:600}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="changes">
+ <div class="wrap">
+  <div class="sechead"><h2>What changed for 2026-27</h2><p>Slabs and rates did not move. The law, the numbering and some salary limits did.</p></div>
+  <div class="cols">
+   <div><h3>A new Act and new numbers</h3><ul>
+    <li>The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. One "tax year" replaces previous year and assessment year.</li>
+    <li>Returns for FY 2025-26 still use old section numbers. New numbers start with tax year 2026-27, filed in 2027.</li></ul>
+    <table class="map2"><tbody><tr><td>80C investments</td><td class="num">s.123</td></tr><tr><td>80D health insurance</td><td class="num">s.126</td></tr><tr><td>87A rebate</td><td class="num">s.156</td></tr><tr><td>115BAC new regime</td><td class="num">s.202</td></tr><tr><td>139 filing returns</td><td class="num">s.263</td></tr><tr><td>44AD/ADA/AE presumptive</td><td class="num">s.58</td></tr></tbody></table></div>
+   <div><h3>Budget 2026</h3><ul>
+    <li>Revised returns allowed until 31 March, twelve months after the year ends instead of nine.</li>
+    <li>Business and professional returns without audit now due 31 August; salaried and investor returns stay 31 July.</li>
+    <li>TCS cut to 2% on education and medical remittances and on overseas tour packages.</li>
+    <li>Sovereign Gold Bond exemption limited to original subscribers holding to maturity.</li>
+    <li>Motor accident tribunal interest fully exempt.</li>
+    <li>STT up on futures (0.05%) and exercised options (0.15%); share buybacks taxed as capital gains.</li></ul></div>
+   <div><h3>Income-tax Rules 2026</h3><ul>
+    <li>50% HRA limit extended to Bengaluru, Hyderabad, Pune and Ahmedabad.</li>
+    <li>Children's education allowance ₹100 → ₹3,000 a month; hostel ₹300 → ₹9,000, per child, up to two.</li>
+    <li>Meal benefit ₹50 → ₹200 a meal; employer gifts ₹5,000 → ₹15,000 a year.</li>
+    <li>Car perquisites are now valued differently, which can raise tax for some employees.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--cover);color:#ffe2da;font-size:15px}
+.foot a{color:#fff}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 48px}
+.foot ul{margin:6px 0 0;padding-left:1.1em}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot">
+ <div class="wrap">
+  <div><p style="margin:0;font-weight:800;font-size:20px;color:#fff">Every Indian Tax Break</p>
+   <p>An independent guide, not affiliated with the Income Tax Department or any government. Figures are for resident individuals, checked against public sources in December 2026. Limits change with each Budget; confirm on the e-filing portal or with a chartered accountant before you file. Inspired by Every Canadian Tax Break.</p></div>
+  <div><b style="color:#fff">Sources</b><ul>
+   <li><a href="https://www.incometax.gov.in/">Income Tax Department e-filing portal</a></li>
+   <li><a href="https://www.indiabudget.gov.in/doc/taxreform.pdf">Union Budget 2026-27: tax reform summary</a></li>
+   <li><a href="https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-081.html">KPMG: Income-tax Rules 2026 notified</a></li>
+   <li><a href="https://taxguru.in/income-tax/chapter-vi-a-deductions-reorganised-chapter-viii-income-tax-act-2025.html">TaxGuru: Chapter VI-A to Chapter VIII mapping</a></li>
+   <li><a href="https://www.business-standard.com/finance/personal-finance/what-changes-for-taxpayers-in-budget-2026-10-major-tax-changes-explained-126020200387_1.html">Business Standard: Budget 2026 tax changes</a></li>
+   <li><a href="https://cleartax.in/last-date-to-file-itr">ClearTax: ITR due dates</a></li></ul></div>
+ </div>
+</footer>
+
+<script>
+{
+const TOPICS={core:'Rates and rebates',sal:'Salary and retirement',inv:'Savings and investing',home:'Housing',health:'Health and disability',fam:'Family and seniors',cg:'Capital gains',biz:'Business and freelance',file:'Filing, refunds and giving',state:'State levies'};
+const WHO={salaried:"I'm salaried",renter:'I pay rent',homeloan:'I have a home loan',landlord:'I rent out property',kids:'I have children',parents:'I support parents',senior:"I'm 60 or older",retiring:"I'm retiring",disab:'Disability in family',investor:'I invest',seller:"I'm selling a house or assets",freelancer:'I freelance or run a business',student:'Education loan',donor:'I donate',woman:'Woman buying a home',traveller:'I send money or travel abroad'};
+// [id, name, topic, regime B|O|N|S, amount label, sort value, old section, new section, summary, tags]
+const E=[
+['rebate-new','Zero tax up to ₹12 lakh','core','N','Up to ₹60,000',60000,'87A','156','Under the new regime, tax on taxable income up to ₹12 lakh is fully rebated, so a salaried person earning ₹12.75 lakh pays nothing after the standard deduction. The rebate does not cover income taxed at special rates, such as capital gains.',''],
+['std-ded','Standard deduction on salary and pension','sal','B','₹75,000',75000,'16(ia)','19','A flat deduction with no bills: ₹75,000 under the new regime, ₹50,000 under the old. Pensioners get it too.','salaried retiring senior'],
+['employer-nps','Employer contribution to NPS','sal','B','14% of basic + DA',0,'80CCD(2)','124','Deductible up to 14% of basic plus DA under the new regime for every employer (10% under the old, 14% for government staff). Employer contributions to NPS, EPF and superannuation above ₹7.5 lakh a year in total are taxable.','salaried'],
+['marginal','Marginal relief just above ₹12 lakh','core','N','Caps tax',0,'87A','156','If taxable income is a little over ₹12 lakh, your tax cannot exceed the amount by which you crossed ₹12 lakh. The relief runs out at about ₹12.7 lakh taxable.',''],
+['hra','House rent allowance','sal','O','50% of salary in 8 cities',0,'10(13A)','11 (Sch III)','Exempt amount is the least of HRA received, rent paid minus 10% of salary, or 50% of salary (40% elsewhere). From 2026-27, Bengaluru, Hyderabad, Pune and Ahmedabad join Delhi, Mumbai, Kolkata and Chennai at 50%. Salary means basic plus DA.','salaried renter'],
+['80c','Section 80C investments','inv','O','₹1.5 lakh',150000,'80C','123','One limit shared by EPF, PPF, ELSS, life insurance premiums, NSC, Sukanya Samriddhi, 5-year tax-saver FDs, home loan principal, stamp duty on a new home and tuition fees. The eligible list now sits in Schedule XV of the new Act.','salaried investor kids homeloan'],
+['nps-1b','Extra NPS deduction','inv','O','₹50,000',50000,'80CCD(1B)','124','Your own NPS Tier-I contributions earn a further ₹50,000 deduction on top of the ₹1.5 lakh 80C limit. Contributions to a child\'s NPS Vatsalya account count toward the same ₹50,000.','salaried investor freelancer kids'],
+['80d','Health insurance premiums','health','O','Up to ₹1 lakh',100000,'80D','126','₹25,000 for you, your spouse and children (₹50,000 if any of you is 60+), plus another ₹25,000 for parents (₹50,000 if a parent is 60+). Up to ₹5,000 of preventive check-ups, even in cash, counts within these limits.','parents senior salaried'],
+['hl-self','Home loan interest on the house you live in','home','O','₹2 lakh',200000,'24(b)','22','Interest on a loan to buy or build a home you occupy, up to ₹2 lakh a year, if construction finishes within five years. Interest paid before completion is claimed in five equal parts from the year you move in.','homeloan'],
+['rent-80gg','Rent paid without HRA','sal','O','Up to ₹60,000',60000,'80GG','134','For people who pay rent but get no HRA: the least of ₹5,000 a month, 25% of total income, or rent minus 10% of income. You, your spouse or minor child must not own a home in that city.','renter freelancer'],
+['regime-choice','Choose your regime every year','core','B','Free switch',0,'115BAC','202','The new regime is the default. Without business income you can pick the old regime each year when you file; with business income you can return to the new regime only once.',''],
+['rebate-old','Old regime rebate','core','O','₹12,500',12500,'87A','156','No tax under the old regime when taxable income is ₹5 lakh or less.',''],
+['senior-slab','Higher nil slab for seniors (old regime)','core','O','₹3 lakh / ₹5 lakh',500000,'Slabs','','The old regime\'s tax-free slab rises from ₹2.5 lakh to ₹3 lakh at 60 and ₹5 lakh at 80. The new regime has one ₹4 lakh nil slab for every age.','senior'],
+['lta','Leave travel allowance','sal','O','2 trips in 4 years',0,'10(5)','11 (Sch III)','Fare for domestic travel with family is exempt for two journeys in each four-year block; 2026 to 2029 is the current block. Hotels and meals are not covered.','salaried traveller'],
+['cea','Children\'s education and hostel allowance','sal','O','₹3,000 a month per child',72000,'10(14)','11 (Sch III)','From 2026-27 the education allowance exemption rose from ₹100 to ₹3,000 a month and the hostel allowance from ₹300 to ₹9,000, per child, for up to two children. Helps only if your pay includes these allowances.','salaried kids'],
+['meals','Meals at work','sal','B','₹200 a meal',0,'17(2)','17','Free meals or meal vouchers from your employer are tax-free up to ₹200 a meal, up from ₹50, under either regime.','salaried'],
+['gifts-emp','Gifts from your employer','sal','B','₹15,000 a year',15000,'17(2)','17','Gifts, vouchers and tokens from your employer are tax-free if they total ₹15,000 or less in the tax year (was ₹5,000).','salaried'],
+['prof-tax','Professional tax','state','O','Up to ₹2,500',2500,'16(iii)','19','Professional tax your state deducts from salary is deductible under the old regime only. Most states charge at most ₹2,500 a year.','salaried'],
+['gratuity','Gratuity','sal','B','₹20 lakh',2000000,'10(10)','19','Private-sector gratuity is tax-free up to ₹20 lakh across your whole career; government employees\' gratuity is fully exempt. The exempt part is the lowest of what you got, ₹20 lakh, or the formula amount.','retiring salaried'],
+['leave-enc','Leave encashment on leaving','sal','B','₹25 lakh',2500000,'10(10AA)','19','Leave encashed at retirement or resignation from a private employer is exempt up to ₹25 lakh over your career, and fully for government staff. Encashment while still in service is taxable.','retiring salaried'],
+['vrs','Voluntary retirement compensation','sal','B','₹5 lakh',500000,'10(10C)','19','Payment under an approved voluntary retirement scheme is exempt up to ₹5 lakh, once in a lifetime.','retiring'],
+['commuted','Commuted pension','sal','B','⅓ or ½ of pension',0,'10(10A)','19','A lump sum from commuting pension is fully exempt for government staff. Others get one-third of the full commuted value exempt if they also got gratuity, one-half if not.','retiring senior'],
+['family-pension','Family pension deduction','fam','B','₹25,000',25000,'57(iia)','93','Family pension received after an employee\'s death: deduct one-third, up to ₹25,000 under the new regime or ₹15,000 under the old.','senior retiring'],
+['epf','EPF interest and withdrawals','sal','B','Tax-free interest',0,'10(12)','11','EPF interest, and withdrawals after five years of service, are tax-free. Interest on your own contributions above ₹2.5 lakh a year (₹5 lakh if your employer pays nothing in) is taxable.','salaried'],
+['arrears','Relief on salary arrears','sal','B','Spreads arrears',0,'89','157','If arrears or advance salary push you into a higher slab, tax is recomputed as if the money came in the years it belonged to. File the relief form with your employer or before your return.','salaried retiring'],
+['agniveer','Agniveer Corpus Fund','sal','B','Full deposit',0,'80CCH','125','Agniveers deduct everything they and the Centre pay into the Agniveer Corpus Fund, in either regime. The Seva Nidhi payout is tax-free.','salaried'],
+['ppf','Public Provident Fund','inv','B','7.1%, tax-free',0,'10(11)','11 (Sch II)','Up to ₹1.5 lakh a year for 15 years. Interest and maturity are tax-free in both regimes; the deposit is deductible only under the old regime. Rate unchanged for October to December 2026.','investor kids'],
+['ssy','Sukanya Samriddhi account','inv','B','8.2%, tax-free',0,'10(11A)','11 (Sch II)','For a daughter under 10: up to ₹1.5 lakh a year. Interest and maturity are tax-free in both regimes; deposits are deductible under the old regime.','kids investor'],
+['scss','Senior Citizens\' Savings Scheme','inv','O','8.2%, up to ₹30 lakh',0,'80C','123','For 60+ (55+ for some retirees). Deposits count toward 80C; interest is taxable but falls within the ₹50,000 senior interest deduction.','senior retiring'],
+['nsc','National Savings Certificate','inv','O','7.7%',0,'80C','123','A five-year certificate. The purchase counts toward 80C, and each year\'s accrued interest except the last counts as a fresh 80C investment.','investor'],
+['elss','ELSS tax-saver funds','inv','O','3-year lock-in',0,'80C','123','The shortest lock-in among 80C options. Gains on redemption are equity capital gains and fall inside the ₹1.25 lakh yearly exemption.','investor'],
+['life-ins','Life insurance payouts','inv','B','Tax-free payout',0,'10(10D)','11 (Sch II)','Maturity proceeds are tax-free if the premium stays within 10% of the sum assured and, for policies bought from April 2023, yearly premiums total ₹5 lakh or less (₹2.5 lakh for ULIPs). Death benefits are always exempt.','investor'],
+['80tta','Savings account interest','inv','O','₹10,000',10000,'80TTA','153','Interest from savings accounts at banks, co-operatives and the post office, up to ₹10,000, for people under 60. FD interest does not count.','investor'],
+['80ttb','Interest income for seniors','fam','O','₹50,000',50000,'80TTB','153','People 60 and over deduct up to ₹50,000 of interest from savings accounts, FDs, RDs and post office deposits.','senior'],
+['senior-tds','No TDS on seniors\' interest up to ₹1 lakh','fam','B','₹1 lakh per bank',100000,'194A','393','Banks deduct no TDS on a senior\'s interest up to ₹1 lakh a year (₹50,000 for others). If your total tax is nil, give the bank Form 15H so nothing is deducted.','senior'],
+['no-advtax','No advance tax for seniors','fam','B','No instalments',0,'207','403','Resident seniors without business income skip advance tax and pay any balance as self-assessment tax before filing.','senior'],
+['75-noitr','No return at 75 with pension and bank interest','fam','B','No return needed',0,'194P','393','Residents 75 and over whose only income is pension and interest from the same bank can give the bank a declaration; the bank deducts the tax and no return is needed.','senior'],
+['sgb','Sovereign Gold Bonds held to maturity','inv','B','Tax-free redemption',0,'47(viic)','70(1)(x)','Gains on SGBs redeemed with RBI are tax-free only if you bought them at original issue and held them to maturity. From 1 April 2026, bonds bought on the exchange are taxed on redemption.','investor'],
+['agri','Agricultural income','core','B','Fully exempt',0,'10(1)','11 (Sch II)','Income from farming land in India is exempt. Above ₹5,000 it is still counted to set the slab rate on your other income.',''],
+['gifts','Gifts from family','fam','B','No limit from relatives',50000,'56(2)(x)','92','Gifts from relatives, on your wedding, or by will are tax-free in any amount. Gifts from anyone else are tax-free if they total ₹50,000 or less in the year.',''],
+['hl-letout','Home loan interest on a rented-out house','home','B','Full interest against rent',0,'24(b)','22','All loan interest on a let-out home is deducted from its rent. Under the old regime a resulting loss up to ₹2 lakh offsets salary; the new regime allows the deduction but not that offset.','homeloan landlord'],
+['hl-principal','Home loan principal and stamp duty','home','O','Within ₹1.5 lakh',150000,'80C','123','Principal repaid, plus stamp duty and registration in the year of purchase, count toward 80C. Selling within five years reverses the claim.','homeloan'],
+['std30','30% repairs deduction on rent','home','B','30% of rent',0,'24(a)','22','Landlords deduct a flat 30% of rent after municipal tax, with no bills, in both regimes. Municipal tax you pay is deducted first.','landlord'],
+['two-homes','Two self-occupied homes','home','B','Nil value for two',0,'23(2)','21','Up to two homes you live in are treated as having zero rental value, so no notional rent is taxed on them.','homeloan landlord'],
+['80eea','Legacy affordable-home interest','home','O','Up to ₹1.5 lakh',150000,'80EEA','131','Extra interest deduction for first-time buyers of homes valued up to ₹45 lakh, on loans sanctioned April 2019 to March 2022. Still claimable on those loans; no new loans qualify. Its older cousin 80EE (now s.130) gives ₹50,000 on 2016-17 loans.','homeloan'],
+['80eeb','Electric vehicle loan interest','home','O','Up to ₹1.5 lakh',150000,'80EEB','132','Interest on an EV loan sanctioned April 2019 to March 2023 is deductible until the loan ends. No new loans qualify.',''],
+['women-stamp','Lower stamp duty for women buyers','state','S','1–2% of price',0,'State','','Several states charge women less: Delhi 4% against 6%, Haryana urban 5% against 7%, Maharashtra and Rajasthan 1% less, Uttar Pradesh 1% less on homes up to ₹1 crore. Rates change in state budgets; check the registration portal.','woman homeloan'],
+['80d-unins','Medical bills of an uninsured senior','health','O','₹50,000',50000,'80D','126','When a senior in the family has no health cover, their actual medical bills count up to ₹50,000 within 80D. Pay any way except cash.','parents senior'],
+['80dd','Supporting a dependant with a disability','health','O','₹75,000 / ₹1.25 lakh',125000,'80DD','127','A flat deduction: ₹75,000, or ₹1.25 lakh at 80% or higher disability. Needs a certificate from a medical authority.','disab'],
+['80u','Your own disability','health','O','₹75,000 / ₹1.25 lakh',125000,'80U','154','A flat deduction for a resident with a disability: ₹75,000, or ₹1.25 lakh for severe disability.','disab'],
+['80ddb','Treatment of specified illnesses','health','O','₹40,000 / ₹1 lakh',100000,'80DDB','128','Treatment of illnesses such as cancer, some neurological diseases and chronic kidney failure: up to ₹40,000, or ₹1 lakh for a senior patient, minus any insurance reimbursement. Needs a specialist\'s prescription.','disab parents senior'],
+['80e','Education loan interest','fam','O','All interest, 8 years',0,'80E','129','Interest on a loan for higher education for you, your spouse, children or a ward is deductible in full for up to eight years. The lender must be a bank or approved institution.','student kids'],
+['tuition','Children\'s tuition fees','fam','O','Within ₹1.5 lakh',150000,'80C','123','Tuition fees for up to two children at a school, college or university in India count toward 80C. Development fees and transport do not.','kids'],
+['mact','Motor accident compensation interest','fam','B','Fully exempt',0,'New','11 (Sch III)','From 1 April 2026, interest awarded by a Motor Accident Claims Tribunal to an injured person or their legal heirs is fully tax-free. New in Budget 2026.',''],
+['ltcg','Equity gains up to ₹1.25 lakh','cg','B','₹1.25 lakh a year',125000,'112A','198','The first ₹1.25 lakh of long-term gains on listed shares and equity funds each year is tax-free; the rest is taxed at 12.5%. Selling and rebuying to use it each year is called gain harvesting.','investor'],
+['s54','Selling a house and buying another','cg','B','Up to ₹10 crore',100000000,'54','82','Long-term gain on a house is exempt if reinvested in a house in India: bought a year before or two years after, or built within three. Once in a lifetime you can buy two houses if the gain is ₹2 crore or less.','seller'],
+['s54f','Selling other assets to buy a house','cg','B','Up to ₹10 crore',100000000,'54F','86','Gain on any other long-term asset, such as shares, gold or land, is exempt if the whole sale amount goes into a house (in proportion if less). You must not own more than one other house.','seller investor'],
+['s54ec','Capital gain bonds','cg','B','Up to ₹50 lakh',5000000,'54EC','85','Long-term gain on land or buildings is exempt if put into specified bonds from issuers such as REC, PFC or IRFC within six months. Five-year lock-in.','seller'],
+['losses','Carry capital losses forward','cg','B','8 years',0,'74','111','Capital losses carry forward for eight years if you file on time. Short-term losses offset any gain; long-term losses offset only long-term gains.','investor seller'],
+['44ada','Presumptive tax for professionals','biz','B','Declare 50%',7500000,'44ADA','58','Doctors, lawyers, engineers, IT consultants and other listed professionals with receipts up to ₹75 lakh (if cash is 5% or less; otherwise ₹50 lakh) declare half as profit and keep no books. Pay all advance tax by 15 March.','freelancer'],
+['44ad','Presumptive tax for small businesses','biz','B','Declare 6% or 8%',30000000,'44AD','58','Turnover up to ₹3 crore (cash 5% or less; otherwise ₹2 crore): declare 6% of digital receipts and 8% of cash as profit. Leaving the scheme locks you out for five years.','freelancer'],
+['44ae','Presumptive tax for truck owners','biz','B','Fixed per vehicle',0,'44AE','58','Owners of up to 10 goods vehicles declare a fixed monthly income per vehicle (₹1,000 per tonne for heavy vehicles, ₹7,500 for others) instead of keeping books.','freelancer'],
+['biz-exp','Business expenses for freelancers','biz','B','Actual costs',0,'37','34','Not on presumptive tax? Deduct real costs: laptop depreciation, internet, software, co-working rent, travel for work. Keep invoices.','freelancer'],
+['80iac','Startup profit holiday','biz','B','100% of profit, 3 years',0,'80-IAC','140','DPIIT-recognised startups set up as companies or LLPs can deduct all profit for any 3 of their first 10 years, with board approval.','freelancer'],
+['80jjaa','Hiring new employees','biz','B','Extra 30% of new wages',0,'80JJAA','146','Businesses under tax audit deduct an extra 30% of wages paid to new employees for three years. Allowed in the new regime.','freelancer'],
+['80g','Donations to charity','file','O','50% or 100%',0,'80G','133','Donations to approved charities and funds are 100% or 50% deductible, some capped at 10% of income. Cash gifts above ₹2,000 do not count. Check the donation shows in your AIS.','donor'],
+['80ggc','Donations to political parties','file','O','100%',0,'80GGC','137','Contributions to registered political parties or electoral trusts are fully deductible if not paid in cash.','donor'],
+['tcs','TCS on study, treatment and tours abroad','file','B','2% (was 5–20%)',0,'206C','394','From 2026-27, TCS on LRS remittances for education and medical treatment above ₹10 lakh is 2% (was 5%), and overseas tour packages pay a flat 2%. TCS is not a cost: claim it back against your tax or as a refund.','student traveller kids'],
+['revised','Twelve months to fix a return','file','B','Until 31 March',0,'139(5)','263','Budget 2026 gave a year, not nine months, to correct a filed return: the FY 2025-26 return can be revised until 31 March 2027. A fee of up to ₹5,000 can apply to late revisions.',''],
+['itr-u','Updated return for missed income','file','B','Up to 4 years',0,'139(8A)','263','Missed income or a wrong claim can be fixed up to four years after the tax year, paying 25% to 70% extra tax depending on delay. It cannot raise a refund.','']
+];
+const RL={B:['n','New + old'],O:['o','Old only'],N:['n','New only'],S:['s','State levy']};
+const rupee=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('eitb_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('eitb_'+k,JSON.stringify(v))}catch(e){}}};
+let saved=new Set(store.get('saved',[]));
+const st={who:new Set(),q:'',topic:'all',reg:'all',sort:'f',saved:false};
+$('stN').textContent=E.length;
+
+// topic map
+const counts={};E.forEach(e=>counts[e[2]]=(counts[e[2]]||0)+1);
+const maxC=Math.max(...Object.values(counts));
+$('map').innerHTML=Object.keys(TOPICS).map(k=>`<button class="maprow" data-t="${k}"><span>${TOPICS[k]}</span><span class="bar"><i style="width:${counts[k]/maxC*100}%"></i></span><span>${counts[k]||0}</span></button>`).join('');
+$('map').addEventListener('click',ev=>{const b=ev.target.closest('.maprow');if(!b)return;st.topic=b.dataset.t;$('topic').value=st.topic;render();$('find').scrollIntoView({behavior:'smooth'})});
+$('topic').innerHTML='<option value="all">All topics</option>'+Object.keys(TOPICS).map(k=>`<option value="${k}">${TOPICS[k]}</option>`).join('');
+$('chips').innerHTML=Object.keys(WHO).map(k=>`<button class="chip" data-w="${k}" aria-pressed="false">${WHO[k]}</button>`).join('');
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const k=b.dataset.w;st.who.has(k)?st.who.delete(k):st.who.add(k);b.setAttribute('aria-pressed',st.who.has(k));render()});
+
+function visible(){
+ const q=st.q.trim().toLowerCase();
+ let r=E.filter(e=>{
+  if(st.saved&&!saved.has(e[0]))return false;
+  if(st.topic!=='all'&&e[2]!==st.topic)return false;
+  if(st.reg==='new'&&!(e[3]==='B'||e[3]==='N'))return false;
+  if(st.reg==='old'&&e[3]!=='O')return false;
+  if(st.who.size){const t=e[9]?e[9].split(' '):[];if(t.length&&!t.some(x=>st.who.has(x)))return false}
+  if(q&&!(e[1]+' '+e[4]+' '+e[6]+' s.'+e[7]+' '+e[8]+' '+TOPICS[e[2]]).toLowerCase().includes(q))return false;
+  return true});
+ if(st.sort==='az')r=[...r].sort((a,b)=>a[1].localeCompare(b[1]));
+ if(st.sort==='big')r=[...r].sort((a,b)=>b[5]-a[5]);
+ return r;
+}
+function render(){
+ const r=visible();
+ $('count').textContent=r.length+(r.length===1?' break':' breaks')+(st.who.size?' for you':'');
+ $('savedBtn').textContent='Saved ('+saved.size+')';
+ $('list').innerHTML=r.length?r.map(e=>{const [c,l]=RL[e[3]];const sec=e[6]==='New'&&e[7]?`<span class="sec">New: s.${e[7]}</span>`:e[6]&&e[6]!=='New'&&e[6]!=='State'&&e[6]!=='Slabs'?`<span class="sec">${e[6]}${e[7]?' → s.'+e[7]:''}</span>`:'';
+  return `<article class="row" id="b-${e[0]}"><div class="amt">${e[4]}</div><div><h3>${e[1]}</h3><p>${e[8]}</p></div><div class="meta"><span class="tag ${c}">${l}</span>${sec}<span>${TOPICS[e[2]]}</span></div><button class="star" data-s="${e[0]}" aria-pressed="${saved.has(e[0])}" aria-label="Save ${e[1].replace(/"/g,'')}">${saved.has(e[0])?'★':'☆'}</button></article>`}).join(''):'<p class="empty">Nothing matches. Clear a filter or try another word.</p>';
+}
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('.star');if(!b)return;const id=b.dataset.s;saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);render()});
+$('q').addEventListener('input',ev=>{st.q=ev.target.value;render()});
+$('topic').addEventListener('change',ev=>{st.topic=ev.target.value;render()});
+$('reg').addEventListener('change',ev=>{st.reg=ev.target.value;render()});
+$('sort').addEventListener('change',ev=>{st.sort=ev.target.value;render()});
+$('savedBtn').addEventListener('click',()=>{st.saved=!st.saved;$('savedBtn').setAttribute('aria-pressed',st.saved);render()});
+$('resetBtn').addEventListener('click',()=>{st.who.clear();st.q='';st.topic='all';st.reg='all';st.sort='f';st.saved=false;$('q').value='';$('topic').value='all';$('reg').value='all';$('sort').value='f';$('savedBtn').setAttribute('aria-pressed','false');document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));render()});
+$('copyBtn').addEventListener('click',async()=>{const txt=visible().map(e=>`${e[1]} (${e[4]}; ${RL[e[3]][1]}${e[6]&&e[7]?'; '+e[6]+' → s.'+e[7]:''})`).join('\n');try{await navigator.clipboard.writeText(txt);$('copyBtn').textContent='Copied'}catch(e){$('copyBtn').textContent='Copy blocked'}setTimeout(()=>$('copyBtn').textContent='Copy list',1800)});
+
+// deadlines
+const D=[['2026-12-15','Third advance tax instalment','75% of your estimated tax for 2026-27 should be paid by now.'],['2026-12-31','Belated return for FY 2025-26','Last chance to file a missed return. Late fee ₹1,000 if income is up to ₹5 lakh, ₹5,000 above.'],['2027-03-15','Final advance tax','100% due. Presumptive businesses and professionals pay their whole advance tax now.'],['2027-03-31','Tax year 2026-27 ends','Last day for old-regime investments (80C, 80D, NPS) and to revise an FY 2025-26 return.'],['2027-07-31','Salaried and investor returns','Tax year 2026-27 returns without business income: the first filed under the new Act.'],['2027-08-31','Business and professional returns','Business or professional income that needs no audit.'],['2027-10-31','Audit cases','Returns that need a tax audit report.'],['2027-12-31','Belated return for 2026-27','Late filing with fee for tax year 2026-27.']];
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const up=D.filter(d=>pd(d[0])>=today).slice(0,5);
+$('dl').innerHTML=up.map(d=>{const dt=pd(d[0]);const n=Math.round((dt-today)/864e5);return `<div class="date"><time datetime="${d[0]}">${dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</time><span class="in">${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}</span><strong>${d[1]}</strong><p>${d[2]}</p></div>`}).join('');
+
+// regime calculator
+const ids=['sal','oth','age','enps','hra','80c','80d','hl','nps','x'];
+const saveC=store.get('calc',null);
+if(saveC)ids.forEach(k=>{if(saveC[k]!=null)$('c_'+k).value=saveC[k]});
+const val=k=>{const v=parseFloat(String($('c_'+k).value).replace(/[^\d.]/g,''));return isFinite(v)&&v>0?v:0};
+const slab=(inc,s)=>{let t=0,p=0;for(const [lim,r] of s){if(inc>p)t+=(Math.min(inc,lim)-p)*r;p=lim}return t};
+const NEW=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+const sur=(ti,tax,cap)=>{let r=0;if(ti>5e6)r=.10;if(ti>1e7)r=.15;if(ti>2e7)r=.25;if(ti>5e7&&!cap)r=.37;return tax*r};
+const r10=v=>Math.round(v/10)*10;
+function newTax(c){const ti=Math.max(0,c.sal-Math.min(75000,c.sal)-c.enps+c.oth);let t=slab(ti,NEW);if(ti<=1200000)t=0;else t=Math.min(t,ti-1200000);const s=sur(ti,t,true);return{ti,tax:t,s,total:r10((t+s)*1.04)}}
+function oldTax(c,extra=0){const ex=[250000,300000,500000][c.age];const ded=Math.min(50000,c.sal)+c.hra+Math.min(c.c80,150000)+c.d80+Math.min(c.hl,200000)+Math.min(c.nps,50000)+c.x+c.enps+extra;const ti=Math.max(0,c.sal+c.oth-ded);let t=slab(ti,[[ex,0],[500000,.05],[1000000,.20],[Infinity,.30]]);if(ti<=500000)t=Math.max(0,t-12500);const s=sur(ti,t,false);return{ti,ded,tax:t,s,total:r10((t+s)*1.04)}}
+function calc(){
+ const c={sal:val('sal'),oth:val('oth'),age:+$('c_age').value,enps:val('enps'),hra:val('hra'),c80:val('80c'),d80:val('80d'),hl:val('hl'),nps:val('nps'),x:val('x')};
+ store.set('calc',Object.fromEntries(ids.map(k=>[k,$('c_'+k).value])));
+ const n=newTax(c),o=oldTax(c);const diff=o.total-n.total;
+ $('verdict').textContent=diff>0?`New regime saves ${rupee(diff)}`:diff<0?`Old regime saves ${rupee(-diff)}`:'Both regimes cost the same';
+ const mx=Math.max(n.total,o.total,1);
+ $('scale').innerHTML=[['New regime',n.total,'var(--gold)'],['Old regime',o.total,'var(--red)']].map(([l,v,col])=>`<div class="sc"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.max(v/mx*100,v?2:0)}%;background:${col}"></div></div><b class="num">${rupee(v)}</b></div>`).join('');
+ let be='';
+ if(diff>0){let lo=0,hi=c.sal+c.oth;if(oldTax(c,hi).total>n.total)be='Old regime cannot beat the new one at this income.';else{for(let i=0;i<40;i++){const m=(lo+hi)/2;oldTax(c,m).total>n.total?lo=m:hi=m}be=`The old regime wins only if you find about ${rupee(Math.ceil(hi/1000)*1000)} more in deductions.`}}
+ else if(diff<0)be='Your old-regime claims are large enough to beat the lower new slabs. Remember to opt out when you file.';
+ $('be').textContent=be;
+ const rows=[['Taxable income',n.ti,o.ti],['Tax on slabs after rebate',n.tax,o.tax],['Surcharge',n.s,o.s],['Total with 4% cess',n.total,o.total]];
+ $('bd').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${rupee(r[1])}</td><td class="num">${rupee(r[2])}</td></tr>`).join('');
+}
+$('cf').addEventListener('input',calc);$('cf').addEventListener('change',calc);$('cf').addEventListener('submit',ev=>ev.preventDefault());
+render();calc();
+}
+</script>
+</body>
+</html>
