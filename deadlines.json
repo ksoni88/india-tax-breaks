@@ -1,0 +1,42 @@
+[
+ {
+  "date": "2026-12-15",
+  "title": "Third advance tax instalment",
+  "detail": "75% of your estimated tax for 2026-27 should be paid by now."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Belated return for FY 2025-26",
+  "detail": "Last chance to file a missed return. Late fee ₹1,000 if income is up to ₹5 lakh, ₹5,000 above."
+ },
+ {
+  "date": "2027-03-15",
+  "title": "Final advance tax",
+  "detail": "100% due. Presumptive businesses and professionals pay their whole advance tax now."
+ },
+ {
+  "date": "2027-03-31",
+  "title": "Tax year 2026-27 ends",
+  "detail": "Last day for old-regime investments (80C, 80D, NPS) and to revise an FY 2025-26 return."
+ },
+ {
+  "date": "2027-07-31",
+  "title": "Salaried and investor returns",
+  "detail": "Tax year 2026-27 returns without business income: the first filed under the new Act."
+ },
+ {
+  "date": "2027-08-31",
+  "title": "Business and professional returns",
+  "detail": "Business or professional income that needs no audit."
+ },
+ {
+  "date": "2027-10-31",
+  "title": "Audit cases",
+  "detail": "Returns that need a tax audit report."
+ },
+ {
+  "date": "2027-12-31",
+  "title": "Belated return for 2026-27",
+  "detail": "Late filing with fee for tax year 2026-27."
+ }
+]

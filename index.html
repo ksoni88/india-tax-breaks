@@ -53,7 +53,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <header class="cover band" id="top">
  <div class="wrap">
-  <nav class="nav"><b>₹ Every Indian Tax Break</b><a href="#dates">Deadlines</a><a href="#find">Find my breaks</a><a href="#regime">Old vs new regime</a><a href="#changes">What changed</a></nav>
+  <nav class="nav"><b>₹ Every Indian Tax Break</b><a href="#examples">Examples</a><a href="#find">Find my breaks</a><a href="#regime">Old vs new regime</a><a href="#ai">Use with Claude or ChatGPT</a><a href="#dates">Deadlines</a></nav>
   <div class="hero">
    <div>
     <h1>Every Indian tax break, in one ledger</h1>
@@ -79,6 +79,24 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
  <div class="wrap">
   <div class="sechead"><h2>Key dates</h2><p>Counted from today. Advance tax applies once your yearly tax after TDS is ₹10,000 or more.</p></div>
   <div class="dates" id="dl"></div>
+ </div>
+</section>
+
+<style>
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex{border:1.5px solid var(--rule);border-top:4px solid var(--red);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.ex h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.ex p{margin:0;color:var(--mut);font-size:15px}
+.ex ul{margin:0;padding-left:1.1em;font-size:15px}
+.ex .exv{color:var(--ink);font-weight:700;font-size:16px;margin-top:auto;padding-top:6px;border-top:1px solid var(--rule)}
+.ex .btn{align-self:flex-start}
+@media(max-width:900px){.exs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.exs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="examples" style="padding-top:8px">
+ <div class="wrap">
+  <div class="sechead"><h2>Quick examples</h2><p>Six common situations. Load one to filter the list to the breaks that matter and fill the regime check with its numbers. The people are made up; the rules are real.</p></div>
+  <div class="exs" id="exs"></div>
  </div>
 </section>
 
@@ -187,6 +205,33 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 </section>
 
 <style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);border-top:2px solid var(--ink);padding-top:18px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{margin:0 0 12px}
+.steps .btns{margin-bottom:12px}
+.files{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.files a{font-weight:600}
+.prompt{margin-top:22px;background:var(--tint);border:1.5px solid var(--rule);border-radius:8px;padding:16px}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:15px/1.55 Mukta,system-ui,sans-serif}
+.btn.ai{background:var(--ink);color:var(--bg);border-color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ai">
+ <div class="wrap">
+  <div class="sechead"><h2>Use with Claude or ChatGPT</h2><p>Let an AI assistant read the whole directory, ask you the right questions and give you a checklist. It works best with an assistant that can open web links.</p></div>
+  <div class="steps">
+   <div><h3>1. Open your assistant</h3><p>The prompt below is filled in for you and points the assistant to this guide's data. Press send.</p>
+    <div class="btns"><a class="btn ai" id="openClaude" href="https://claude.ai/new">Open in Claude</a><a class="btn ai" id="openGpt" href="https://chatgpt.com/">Open in ChatGPT</a></div></div>
+   <div><h3>2. Or copy and attach</h3><p>If your assistant can't browse, copy the prompt and the directory, or attach one of these files.</p>
+    <div class="btns"><button class="btn" id="copyPrompt">Copy prompt</button><button class="btn" id="copyMd">Copy directory</button></div>
+    <div class="files"><a href="breaks.md">breaks.md</a><a href="breaks.json">breaks.json</a><a href="breaks.csv">breaks.csv</a><a href="deadlines.json">deadlines.json</a><a href="llms.txt">llms.txt</a></div></div>
+   <div><h3>3. Check before you claim</h3><p>Open the official source for anything you plan to claim, and keep the proof: rent receipts, premium receipts, interest certificates, Form 16. Assistants make mistakes with limits and section numbers. For a complicated return, ask a chartered accountant.</p></div>
+  </div>
+  <div class="prompt"><b>The prompt</b><pre id="promptText"></pre></div>
+ </div>
+</section>
+
+<style>
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:18px}
 .cols h3{font-size:20px;margin-bottom:8px}
 .cols ul{margin:0;padding-left:1.1em}
@@ -230,7 +275,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <footer class="band foot">
  <div class="wrap">
   <div><p style="margin:0;font-weight:800;font-size:20px;color:#fff">Every Indian Tax Break</p>
-   <p>An independent guide, not affiliated with the Income Tax Department or any government. Figures are for resident individuals, checked against public sources in December 2026. Limits change with each Budget; confirm on the e-filing portal or with a chartered accountant before you file. Inspired by Every Canadian Tax Break.</p></div>
+   <p>An independent guide, not affiliated with the Income Tax Department or any government. Figures are for resident individuals, checked against public sources in December 2026. Limits change with each Budget; confirm on the e-filing portal or with a chartered accountant before you file. Inspired by Every Canadian Tax Break.</p>
+   <p>Data: <a href="breaks.md">breaks.md</a> · <a href="breaks.json">breaks.json</a> · <a href="breaks.csv">breaks.csv</a> · <a href="deadlines.json">deadlines.json</a> · <a href="llms.txt">llms.txt</a></p></div>
   <div><b style="color:#fff">Sources</b><ul>
    <li><a href="https://www.incometax.gov.in/">Income Tax Department e-filing portal</a></li>
    <li><a href="https://www.indiabudget.gov.in/doc/taxreform.pdf">Union Budget 2026-27: tax reform summary</a></li>
@@ -398,6 +444,42 @@ function calc(){
  $('bd').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${rupee(r[1])}</td><td class="num">${rupee(r[2])}</td></tr>`).join('');
 }
 $('cf').addEventListener('input',calc);$('cf').addEventListener('change',calc);$('cf').addEventListener('submit',ev=>ev.preventDefault());
+
+// quick examples
+const EX=[
+{t:'First job in Pune, ₹10 lakh',d:'Salaried, 24, renting a shared flat, a little in ELSS.',who:['salaried','renter'],k:['rebate-new','std-ded','employer-nps'],c:{sal:1000000,oth:0,age:0,enps:0,hra:96000,'80c':50000,'80d':0,hl:0,nps:0,x:0}},
+{t:'₹18 lakh in Bengaluru, renting',d:'Salaried, pays ₹25,000 a month rent, fills 80C and the extra NPS slot.',who:['salaried','renter','investor'],k:['hra','80c','nps-1b'],c:{sal:1800000,oth:0,age:0,enps:0,hra:120000,'80c':150000,'80d':25000,hl:0,nps:50000,x:0}},
+{t:'Family of four with a home loan, ₹30 lakh',d:'Two school-age children, parents over 60 on a health policy, ₹2 lakh of home loan interest.',who:['salaried','homeloan','kids','parents'],k:['hl-self','80d','tuition','cea'],c:{sal:3000000,oth:0,age:0,enps:0,hra:0,'80c':150000,'80d':75000,hl:200000,nps:50000,x:0}},
+{t:'Retired at 68 on pension and FDs',d:'₹6 lakh pension and ₹4 lakh interest from bank deposits.',who:['senior','retiring','investor'],k:['80ttb','senior-tds','no-advtax'],c:{sal:600000,oth:400000,age:1,enps:0,hra:0,'80c':0,'80d':50000,hl:0,nps:0,x:50000}},
+{t:'Freelance developer, ₹60 lakh receipts',d:'Paid by bank transfer. Uses presumptive tax, so ₹30 lakh is declared as profit (entered as other income).',who:['freelancer','investor'],k:['44ada','biz-exp','nps-1b'],c:{sal:0,oth:3000000,age:0,enps:0,hra:0,'80c':150000,'80d':25000,hl:0,nps:50000,x:0}},
+{t:'Selling a flat to buy a bigger one',d:'Salaried at ₹24 lakh with a long-term gain on a flat bought in 2018. The gain is taxed separately at 12.5%, so the regime check covers salary only.',who:['seller','homeloan','salaried'],k:['s54','s54ec','hl-self'],c:{sal:2400000,oth:0,age:0,enps:0,hra:0,'80c':150000,'80d':25000,hl:200000,nps:0,x:0}}];
+const byId=Object.fromEntries(E.map(e=>[e[0],e]));
+const cOf=v=>({sal:v.sal,oth:v.oth,age:v.age,enps:v.enps,hra:v.hra,c80:v['80c'],d80:v['80d'],hl:v.hl,nps:v.nps,x:v.x});
+$('exs').innerHTML=EX.map((x,i)=>{const c=cOf(x.c),n=newTax(c).total,o=oldTax(c).total,df=o-n;
+ const v=df>0?`New regime saves ${rupee(df)}`:df<0?`Old regime saves ${rupee(-df)}`:'Both regimes cost the same';
+ return `<article class="ex"><h3>${x.t}</h3><p>${x.d}</p><ul>${x.k.map(k=>`<li>${byId[k][1]}</li>`).join('')}</ul><div class="exv">${v} <span class="num" style="font-weight:400;color:var(--mut)">(tax ${rupee(Math.min(n,o))})</span></div><button class="btn" data-ex="${i}">Load this example</button></article>`}).join('');
+$('exs').addEventListener('click',ev=>{const b=ev.target.closest('[data-ex]');if(!b)return;const x=EX[+b.dataset.ex];
+ st.who=new Set(x.who);st.q='';st.topic='all';st.reg='all';st.saved=false;$('q').value='';$('topic').value='all';$('reg').value='all';$('savedBtn').setAttribute('aria-pressed','false');
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st.who.has(c.dataset.w)));
+ ids.forEach(k=>{$('c_'+k).value=x.c[k]});render();calc();$('find').scrollIntoView({behavior:'smooth'})});
+
+// AI assistants
+const SITE='https://ksoni88.github.io/india-tax-breaks/';
+const PROMPT=`Help me find Indian income-tax breaks I may be missing for tax year 2026-27 (the first year under the Income-tax Act, 2025). Read this directory before answering: ${SITE}breaks.md
+
+1. First ask only what you need: my age, whether I am salaried, retired, a professional or freelancer, or running a business, my rough yearly income, my city, whether I rent or have a home loan, and who I support (children, parents over 60). Ask follow-ups only if they change the answer.
+2. Do not ask for my PAN, Aadhaar, bank account numbers, passwords, e-filing login or full documents.
+3. Tell me whether the new or the old regime is likely cheaper for me, and show the arithmetic using the slabs and rebates in the directory.
+4. Give me a short checklist, most valuable first. For each item give the break, its old and new section number, the limit, why it may apply to me, what I still need to check, and whether it works under the new regime.
+5. Keep exemptions, deductions, rebates and TDS/TCS credits separate, and point out shared limits such as the single ₹1.5 lakh limit for all 80C items.
+6. Check amounts and dates against incometax.gov.in before quoting them, and mark anything you could not verify.
+7. End with the proofs I should keep, such as rent receipts, premium receipts, interest certificates and Form 16.`;
+$('promptText').textContent=PROMPT;
+$('openClaude').href='https://claude.ai/new?q='+encodeURIComponent(PROMPT);
+$('openGpt').href='https://chatgpt.com/?q='+encodeURIComponent(PROMPT);
+/*MD*/function buildMd(E,TOPICS){const RN={B:'New and old regime',O:'Old regime only',N:'New regime only',S:'State levy, not income tax'};let m='# Every Indian Tax Break\n\nIndian income-tax deductions, exemptions and reliefs for resident individuals, tax year 2026-27 (1 April 2026 to 31 March 2027), the first year under the Income-tax Act, 2025. Edition: December 2026. Independent guide, not affiliated with the Income Tax Department. Verify every figure on incometax.gov.in before filing.\n\nNew regime: nil up to ₹4 lakh, then 5% to ₹8 lakh, 10% to ₹12 lakh, 15% to ₹16 lakh, 20% to ₹20 lakh, 25% to ₹24 lakh, 30% above; rebate makes taxable income up to ₹12 lakh tax-free; ₹75,000 standard deduction on salary. Old regime: nil up to ₹2.5 lakh (₹3 lakh at 60, ₹5 lakh at 80), 5% to ₹5 lakh, 20% to ₹10 lakh, 30% above; ₹50,000 standard deduction. Add 4% cess in both.\n\nSection numbers are written as old 1961 section → new 2025 section.\n';for(const k of Object.keys(TOPICS)){const rows=E.filter(e=>e[2]===k);if(!rows.length)continue;m+=`\n## ${TOPICS[k]}\n`;for(const e of rows){const sec=e[6]&&!['State','Slabs'].includes(e[6])?(e[6]==='New'?'new provision':e[6])+(e[7]?' → s.'+e[7]:''):'';m+=`\n### ${e[1]}\n- Amount: ${e[4]}\n- Regime: ${RN[e[3]]}\n${sec?`- Section: ${sec}\n`:''}${e[9]?`- Applies to: ${e[9].split(' ').join(', ')}\n`:''}\n${e[8]}\n`}}return m}/*END*/
+$('copyMd').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(buildMd(E,TOPICS));$('copyMd').textContent='Copied'}catch(e){$('copyMd').textContent='Copy blocked'}setTimeout(()=>$('copyMd').textContent='Copy directory',1800)});
+$('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copyPrompt').textContent='Copied'}catch(e){$('copyPrompt').textContent='Copy blocked'}setTimeout(()=>$('copyPrompt').textContent='Copy prompt',1800)});
 render();calc();
 }
 </script>

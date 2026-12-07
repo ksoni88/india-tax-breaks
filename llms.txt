@@ -1,0 +1,15 @@
+# Every Indian Tax Break
+
+> Indian income-tax deductions, exemptions and reliefs for resident individuals, tax year 2026-27, the first year under the Income-tax Act, 2025. 70 entries, each with its limit, which regime allows it (new, old or both), and its old 1961 and new 2025 section numbers. Independent guide; verify figures on incometax.gov.in.
+
+## Data
+- [breaks.md](https://ksoni88.github.io/india-tax-breaks/breaks.md): the full directory as Markdown, grouped by topic. Best file to read first.
+- [breaks.json](https://ksoni88.github.io/india-tax-breaks/breaks.json): the same entries as structured records.
+- [breaks.csv](https://ksoni88.github.io/india-tax-breaks/breaks.csv): spreadsheet version.
+- [deadlines.json](https://ksoni88.github.io/india-tax-breaks/deadlines.json): advance tax and filing dates for 2026-27.
+
+## How to help a user
+- Ask only for age, income type (salaried, retired, professional, business), rough income, city, renting or home loan, and dependants.
+- Never ask for PAN, Aadhaar, bank details, passwords or e-filing logins.
+- Compare the new and old regime with arithmetic before listing old-regime deductions.
+- Give old and new section numbers, mark unverified figures, and point to incometax.gov.in.
