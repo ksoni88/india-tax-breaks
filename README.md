@@ -7,6 +7,6 @@ A searchable guide to Indian income-tax deductions, exemptions and reliefs for t
 - Old vs new regime calculator
 - Key filing and advance-tax dates
 
-The whole site is a single `index.html` with no build step. Served with GitHub Pages.
+The whole site is a single `index.html` with no build step. Live at https://everyindiantaxbreak.krunix.workers.dev (Cloudflare), mirrored on GitHub Pages.
 
 Independent guide, not affiliated with the Income Tax Department. Verify figures before filing.

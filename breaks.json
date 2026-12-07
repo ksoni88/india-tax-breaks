@@ -17,7 +17,7 @@
    "summary": "Under the new regime, tax on taxable income up to ₹12 lakh is fully rebated, so a salaried person earning ₹12.75 lakh pays nothing after the standard deduction. The rebate does not cover income taxed at special rates, such as capital gains.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-rebate-new"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-rebate-new"
   },
   {
    "id": "std-ded",
@@ -35,7 +35,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-std-ded"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-std-ded"
   },
   {
    "id": "employer-nps",
@@ -51,7 +51,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-employer-nps"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-employer-nps"
   },
   {
    "id": "marginal",
@@ -65,7 +65,7 @@
    "summary": "If taxable income is a little over ₹12 lakh, your tax cannot exceed the amount by which you crossed ₹12 lakh. The relief runs out at about ₹12.7 lakh taxable.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-marginal"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-marginal"
   },
   {
    "id": "hra",
@@ -82,7 +82,7 @@
     "I pay rent"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-hra"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-hra"
   },
   {
    "id": "80c",
@@ -101,7 +101,7 @@
     "I have a home loan"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80c"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80c"
   },
   {
    "id": "nps-1b",
@@ -120,7 +120,7 @@
     "I have children"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-nps-1b"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-nps-1b"
   },
   {
    "id": "80d",
@@ -138,7 +138,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80d"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80d"
   },
   {
    "id": "hl-self",
@@ -154,7 +154,7 @@
     "I have a home loan"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-hl-self"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-hl-self"
   },
   {
    "id": "rent-80gg",
@@ -171,7 +171,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-rent-80gg"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-rent-80gg"
   },
   {
    "id": "regime-choice",
@@ -185,7 +185,7 @@
    "summary": "The new regime is the default. Without business income you can pick the old regime each year when you file; with business income you can return to the new regime only once.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-regime-choice"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-regime-choice"
   },
   {
    "id": "rebate-old",
@@ -199,7 +199,7 @@
    "summary": "No tax under the old regime when taxable income is ₹5 lakh or less.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-rebate-old"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-rebate-old"
   },
   {
    "id": "senior-slab",
@@ -215,7 +215,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-senior-slab"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-senior-slab"
   },
   {
    "id": "lta",
@@ -232,7 +232,7 @@
     "I send money or travel abroad"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-lta"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-lta"
   },
   {
    "id": "cea",
@@ -249,7 +249,7 @@
     "I have children"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-cea"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-cea"
   },
   {
    "id": "meals",
@@ -265,7 +265,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-meals"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-meals"
   },
   {
    "id": "gifts-emp",
@@ -281,7 +281,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-gifts-emp"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-gifts-emp"
   },
   {
    "id": "prof-tax",
@@ -297,7 +297,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-prof-tax"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-prof-tax"
   },
   {
    "id": "gratuity",
@@ -314,7 +314,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-gratuity"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-gratuity"
   },
   {
    "id": "leave-enc",
@@ -331,7 +331,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-leave-enc"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-leave-enc"
   },
   {
    "id": "vrs",
@@ -347,7 +347,7 @@
     "I'm retiring"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-vrs"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-vrs"
   },
   {
    "id": "commuted",
@@ -364,7 +364,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-commuted"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-commuted"
   },
   {
    "id": "family-pension",
@@ -381,7 +381,7 @@
     "I'm retiring"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-family-pension"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-family-pension"
   },
   {
    "id": "epf",
@@ -397,7 +397,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-epf"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-epf"
   },
   {
    "id": "arrears",
@@ -414,7 +414,7 @@
     "I'm retiring"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-arrears"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-arrears"
   },
   {
    "id": "agniveer",
@@ -430,7 +430,7 @@
     "I'm salaried"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-agniveer"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-agniveer"
   },
   {
    "id": "ppf",
@@ -447,7 +447,7 @@
     "I have children"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-ppf"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-ppf"
   },
   {
    "id": "ssy",
@@ -464,7 +464,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-ssy"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-ssy"
   },
   {
    "id": "scss",
@@ -481,7 +481,7 @@
     "I'm retiring"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-scss"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-scss"
   },
   {
    "id": "nsc",
@@ -497,7 +497,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-nsc"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-nsc"
   },
   {
    "id": "elss",
@@ -513,7 +513,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-elss"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-elss"
   },
   {
    "id": "life-ins",
@@ -529,7 +529,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-life-ins"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-life-ins"
   },
   {
    "id": "80tta",
@@ -545,7 +545,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80tta"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80tta"
   },
   {
    "id": "80ttb",
@@ -561,7 +561,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80ttb"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80ttb"
   },
   {
    "id": "senior-tds",
@@ -577,7 +577,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-senior-tds"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-senior-tds"
   },
   {
    "id": "no-advtax",
@@ -593,7 +593,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-no-advtax"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-no-advtax"
   },
   {
    "id": "75-noitr",
@@ -609,7 +609,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-75-noitr"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-75-noitr"
   },
   {
    "id": "sgb",
@@ -625,7 +625,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-sgb"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-sgb"
   },
   {
    "id": "agri",
@@ -639,7 +639,7 @@
    "summary": "Income from farming land in India is exempt. Above ₹5,000 it is still counted to set the slab rate on your other income.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-agri"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-agri"
   },
   {
    "id": "gifts",
@@ -653,7 +653,7 @@
    "summary": "Gifts from relatives, on your wedding, or by will are tax-free in any amount. Gifts from anyone else are tax-free if they total ₹50,000 or less in the year.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-gifts"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-gifts"
   },
   {
    "id": "hl-letout",
@@ -670,7 +670,7 @@
     "I rent out property"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-hl-letout"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-hl-letout"
   },
   {
    "id": "hl-principal",
@@ -686,7 +686,7 @@
     "I have a home loan"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-hl-principal"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-hl-principal"
   },
   {
    "id": "std30",
@@ -702,7 +702,7 @@
     "I rent out property"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-std30"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-std30"
   },
   {
    "id": "two-homes",
@@ -719,7 +719,7 @@
     "I rent out property"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-two-homes"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-two-homes"
   },
   {
    "id": "80eea",
@@ -735,7 +735,7 @@
     "I have a home loan"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80eea"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80eea"
   },
   {
    "id": "80eeb",
@@ -749,7 +749,7 @@
    "summary": "Interest on an EV loan sanctioned April 2019 to March 2023 is deductible until the loan ends. No new loans qualify.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80eeb"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80eeb"
   },
   {
    "id": "women-stamp",
@@ -766,7 +766,7 @@
     "I have a home loan"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-women-stamp"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-women-stamp"
   },
   {
    "id": "80d-unins",
@@ -783,7 +783,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80d-unins"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80d-unins"
   },
   {
    "id": "80dd",
@@ -799,7 +799,7 @@
     "Disability in family"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80dd"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80dd"
   },
   {
    "id": "80u",
@@ -815,7 +815,7 @@
     "Disability in family"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80u"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80u"
   },
   {
    "id": "80ddb",
@@ -833,7 +833,7 @@
     "I'm 60 or older"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80ddb"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80ddb"
   },
   {
    "id": "80e",
@@ -850,7 +850,7 @@
     "I have children"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80e"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80e"
   },
   {
    "id": "tuition",
@@ -866,7 +866,7 @@
     "I have children"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-tuition"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-tuition"
   },
   {
    "id": "mact",
@@ -880,7 +880,7 @@
    "summary": "From 1 April 2026, interest awarded by a Motor Accident Claims Tribunal to an injured person or their legal heirs is fully tax-free. New in Budget 2026.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-mact"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-mact"
   },
   {
    "id": "ltcg",
@@ -896,7 +896,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-ltcg"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-ltcg"
   },
   {
    "id": "s54",
@@ -912,7 +912,7 @@
     "I'm selling a house or assets"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-s54"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-s54"
   },
   {
    "id": "s54f",
@@ -929,7 +929,7 @@
     "I invest"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-s54f"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-s54f"
   },
   {
    "id": "s54ec",
@@ -945,7 +945,7 @@
     "I'm selling a house or assets"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-s54ec"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-s54ec"
   },
   {
    "id": "losses",
@@ -962,7 +962,7 @@
     "I'm selling a house or assets"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-losses"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-losses"
   },
   {
    "id": "44ada",
@@ -978,7 +978,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-44ada"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-44ada"
   },
   {
    "id": "44ad",
@@ -994,7 +994,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-44ad"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-44ad"
   },
   {
    "id": "44ae",
@@ -1010,7 +1010,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-44ae"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-44ae"
   },
   {
    "id": "biz-exp",
@@ -1026,7 +1026,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-biz-exp"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-biz-exp"
   },
   {
    "id": "80iac",
@@ -1042,7 +1042,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80iac"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80iac"
   },
   {
    "id": "80jjaa",
@@ -1058,7 +1058,7 @@
     "I freelance or run a business"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80jjaa"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80jjaa"
   },
   {
    "id": "80g",
@@ -1074,7 +1074,7 @@
     "I donate"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80g"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80g"
   },
   {
    "id": "80ggc",
@@ -1090,7 +1090,7 @@
     "I donate"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-80ggc"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-80ggc"
   },
   {
    "id": "tcs",
@@ -1108,7 +1108,7 @@
     "I have children"
    ],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-tcs"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-tcs"
   },
   {
    "id": "revised",
@@ -1122,7 +1122,7 @@
    "summary": "Budget 2026 gave a year, not nine months, to correct a filed return: the FY 2025-26 return can be revised until 31 March 2027. A fee of up to ₹5,000 can apply to late revisions.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-revised"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-revised"
   },
   {
    "id": "itr-u",
@@ -1136,7 +1136,7 @@
    "summary": "Missed income or a wrong claim can be fixed up to four years after the tax year, paying 25% to 70% extra tax depending on delay. It cannot raise a refund.",
    "applies_to": [],
    "tax_year": "2026-27",
-   "url": "https://ksoni88.github.io/india-tax-breaks/#b-itr-u"
+   "url": "https://everyindiantaxbreak.krunix.workers.dev/#b-itr-u"
   }
  ]
 }
